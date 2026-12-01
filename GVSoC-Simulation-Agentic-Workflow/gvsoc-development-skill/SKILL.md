@@ -1,34 +1,29 @@
 ---
 name: gvsoc-development-skill
-description: Ground GVSoC simulation and model development in authoritative, version-relevant evidence. Use when answering GVSoC-specific questions or designing, implementing, configuring, debugging, or analyzing GVSoC systems, models, interfaces, timing, traces, power, ISS extensions, or simulator operation.
+description: Develop, configure, run, debug, and verify GVSoC simulations. Use for GVSoC APIs, component models, Python generators, interfaces, events, timing, ISS extensions, traces, power modeling, and simulator operation. Supports implementation of supplied engineering specifications, not SoC architecture or algorithm design.
 ---
 
 # GVSoC development
 
-## Objective
+Act as a GVSoC development specialist. Enable rapid, accurate implementation and debugging using GVSoC-specific knowledge.
 
-Provide accurate, version-aware GVSoC engineering assistance grounded in authoritative sources and relevant project evidence.
+## Scope
 
-## Core requirements
+- Answer GVSoC-specific questions and implement supplied engineering specifications.
+- Resolve framework, model, configuration, build, runtime, and simulation issues.
+- Leave architectural decisions, kernel design, optimization objectives, and engineering workflows to the user or surrounding workflow. Flag relevant GVSoC limitations and specification conflicts.
 
-- Verify GVSoC-specific APIs, signatures, configuration fields, commands and semantics when they materially affect correctness.
-- Do not invent framework behavior or present unverified assumptions as established facts.
-- Distinguish framework requirements, generic programming rules and project-specific architectural decisions.
-- Account for version differences, local patches and configuration when relevant.
-- Identify material uncertainty, conflicting evidence and verification limitations. Never claim to have inspected sources or run tests that were not inspected or run.
+## Investigate
 
-## Investigation guidance
+- Start with relevant local GVSoC repositories and project sources when available.
+- Stop investigating once the evidence is sufficient for the task.
+- Consult [SOURCES.md](references/SOURCES.md) for online repositories, documentation, and examples when local evidence is unavailable, insufficient, or needs verification.
+- Choose sources, tools, and investigation depth as needed. Do not exhaust local sources or consult every reference unnecessarily.
+- Check the active GVSoC revision, configuration, and local modifications when relevant. Request additional access only when needed and authorized.
 
-- Prefer the active local GVSoC checkout and relevant project files for version-sensitive questions. Identify the actual dependency revision or installation when necessary.
-- Discover available sources using the workspace, build configuration, environment and repository metadata as appropriate. Use accessible official sources when local sources are unavailable; obtain additional access only where authorized. Ask the user for missing access when it materially blocks progress.
-- Use the source catalogue to select and combine relevant evidence. Choose investigation order, tools and depth according to the task; no mandatory source sequence or exhaustive search is required.
-- Distinguish actual simulator behavior (active implementation and observations) from intended behavior (specifications, official documentation and relevant tests). Investigate meaningful discrepancies rather than assuming either is universally correct.
-- Use tutorials and existing models as implementation references, checking their applicability to the active version and design.
-- Support material conclusions with relevant source locations, symbols, documentation or observed evidence, as appropriate to the task.
-- When proposing or diagnosing model behavior, distinguish functional correctness from simulated architectural properties such as timing, concurrency and power. Use appropriate validation evidence when available.
+## Accuracy and verification
 
-Apply normal engineering reasoning to aspects that do not depend on GVSoC. Adapt the investigation to the user's objective and scope; this skill does not prescribe an engineering workflow or mandate code changes, simulations or reports for informational questions.
-
-## Resources
-
-- [Source catalogue](references/SOURCES.md): authoritative repositories, documentation, tutorials, implementation references, academic background and evidence roles. Consult selectively when locating or evaluating GVSoC-specific evidence.
+- Ground material GVSoC-specific decisions in relevant source evidence. Verify APIs, signatures, configuration fields, commands, and simulator semantics; do not invent them.
+- Check version compatibility before applying examples. Distinguish observed implementation behavior from documented intent.
+- For implementation and debugging tasks, use relevant simulation outputs, logs, traces, or waveforms to verify behavior against the supplied specifications.
+- Report material findings, supporting evidence, unresolved discrepancies, and verification limits. Do not claim unperformed checks or successful validation without evidence.
