@@ -1,0 +1,14 @@
+PASS functional cases: 00000088, fffffa28, 00000000
+PASS 115 MMIO transactions at 100 ns; both CPU phases exercised
+PASS 3 DPC windows of 320 ns with 16 MACs at 20 ns intervals each
+PASS 51 CPU MAC writebacks at 20 ns; dependent MAC and ADDI issue on writeback
+Case 0: compute 10120–10440 ns
+Case 1: compute 24000–24320 ns
+Case 2: compute 37700–38020 ns
+Power window: 42510 ns; CPU: 2533 instructions
+DPC dynamic energy: 960 pJ compute + 460 pJ MMIO
+PASS native component power accounting and DPC power waveform
+Component      Static (mW)  Dynamic (mW)  Total (mW)
+CPU           0.200000000   0.595859798   0.795859798
+DPC           0.050000000   0.033403905   0.083403905
+CPU + DPC     0.250000000   0.629263703   0.879263703

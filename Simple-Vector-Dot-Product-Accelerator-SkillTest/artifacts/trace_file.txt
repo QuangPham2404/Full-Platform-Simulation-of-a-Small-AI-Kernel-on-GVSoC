@@ -1,0 +1,12 @@
+/cpu irq_enter irq_enter
+/cpu irq_exit irq_exit
+/cpu label label
+/cpu state state[7:0]
+/cpu pc pc[31:0]
+/cpu asm asm
+/cpu power_trace power_trace
+/cpu dyn_power_trace dyn_power_trace
+/cpu static_power_trace static_power_trace
+/dpc power_trace power_trace
+/dpc dyn_power_trace dyn_power_trace
+/dpc static_power_trace static_power_trace

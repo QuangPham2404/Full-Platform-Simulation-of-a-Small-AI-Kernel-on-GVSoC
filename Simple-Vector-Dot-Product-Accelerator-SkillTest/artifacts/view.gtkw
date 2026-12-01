@@ -1,0 +1,79 @@
+[dumpfile] "/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/artifacts/all.vcd"
+@800200
+-overview
+@c00200
+-
+@2022
+^1 /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/artifacts/cpu.core_state.txt
++{cpu} cpu.state[7:0]
+@c00200
+-cpu_clock
+@22
++{cycles} cpu_clock.cycles
++{period} cpu_clock.period
+@1401200
+-cpu_clock
+@c00200
+-dpc_clock
+@22
++{cycles} dpc_clock.cycles
++{period} dpc_clock.period
+@1401200
+-dpc_clock
+-
+@1000200
+-overview
+@c00200
+-system
+-
+-cpu
+@22
++{irq_enable} cpu.irq_enable
++{irq_enter} cpu.irq_enter
++{irq_exit} cpu.irq_exit
++{pc} cpu.pc[31:0]
++{label} cpu.label
++{func} cpu.func
++{inline_func} cpu.inline_func
++{file} cpu.file
++{line} cpu.line[31:0]
+@c00200
+-events
+@22
++{cycles} cpu.pcer_cycles
++{instr} cpu.pcer_instr
++{ld_stall} cpu.pcer_ld_stall
++{jmp_stall} cpu.pcer_jmp_stall
++{imiss} cpu.pcer_imiss
++{ld} cpu.pcer_ld
++{st} cpu.pcer_st
++{jump} cpu.pcer_jump
++{branch} cpu.pcer_branch
++{taken_branch} cpu.pcer_taken_branch
++{rvc} cpu.pcer_rvc
++{ld_ext} cpu.pcer_ld_ext
++{st_ext} cpu.pcer_st_ext
++{ld_ext_cycles} cpu.pcer_ld_ext_cycles
++{st_ext_cycles} cpu.pcer_st_ext_cycles
++{tcdm_cont} cpu.pcer_tcdm_cont
++{misaligned} cpu.pcer_misaligned
++{insn_cont} cpu.pcer_insn_cont
+@1401200
+-events
+-cpu
+@c00200
+-cpu_clock
+@22
++{cycles} cpu_clock.cycles
++{period} cpu_clock.period
+@1401200
+-cpu_clock
+@c00200
+-dpc_clock
+@22
++{cycles} dpc_clock.cycles
++{period} dpc_clock.period
+@1401200
+-dpc_clock
+-
+-system

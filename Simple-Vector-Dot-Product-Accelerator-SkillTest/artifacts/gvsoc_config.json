@@ -1,0 +1,262 @@
+{
+  "target": {
+    "cpu": {
+      "isa": "rv64im",
+      "misa": 4352,
+      "first_external_pcer": 0,
+      "riscv_dbg_unit": false,
+      "binaries": [
+        "/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/dot.elf",
+        "/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/dot.elf"
+      ],
+      "debug_handler": 0,
+      "power_models": {
+        "insn": {
+          "dynamic": {
+            "type": "linear",
+            "unit": "pJ",
+            "values": {
+              "25": {
+                "1.2": {
+                  "any": 10
+                }
+              }
+            }
+          }
+        },
+        "background": {
+          "leakage": {
+            "type": "linear",
+            "unit": "W",
+            "values": {
+              "25": {
+                "1.2": {
+                  "any": 0.0002
+                }
+              }
+            }
+          }
+        }
+      },
+      "cluster_id": 0,
+      "core_id": 0,
+      "fetch_enable": false,
+      "boot_addr": 0,
+      "has_double": false,
+      "timed": true,
+      "ports": [
+        "clock",
+        "fetch",
+        "data",
+        "data_debug",
+        "fetchen",
+        "bootaddr"
+      ]
+    },
+    "bus": {
+      "mappings": {
+        "ram": {
+          "base": 0,
+          "size": 1048576,
+          "remove_offset": 0,
+          "add_offset": 0,
+          "latency": 0
+        },
+        "dpc": {
+          "base": 536870912,
+          "size": 4096,
+          "remove_offset": 536870912,
+          "add_offset": 0,
+          "latency": 0
+        }
+      },
+      "latency": 0,
+      "bandwidth": 0,
+      "shared_rw_bandwidth": false,
+      "max_input_pending_size": 0,
+      "nb_input_port": 1,
+      "ports": [
+        "clock",
+        "ram",
+        "dpc",
+        "input"
+      ]
+    },
+    "ram": {
+      "name": "memory_config0",
+      "path": "memory_config0",
+      "size": 1048576,
+      "atomics": false,
+      "latency": 0,
+      "truncate": true,
+      "init": true,
+      "stim_file": null,
+      "power_trigger": false,
+      "width_bits": -1,
+      "align": 0,
+      "truncate_size": 0,
+      "ports": [
+        "clock",
+        "input"
+      ]
+    },
+    "dpc": {
+      "leakage": {
+        "leakage": {
+          "type": "linear",
+          "unit": "W",
+          "values": {
+            "25": {
+              "1.2": {
+                "any": 5e-05
+              }
+            }
+          }
+        }
+      },
+      "compute": {
+        "dynamic": {
+          "type": "linear",
+          "unit": "W",
+          "values": {
+            "25": {
+              "1.2": {
+                "any": 0.001
+              }
+            }
+          }
+        }
+      },
+      "access": {
+        "dynamic": {
+          "type": "linear",
+          "unit": "pJ",
+          "values": {
+            "25": {
+              "1.2": {
+                "any": 4
+              }
+            }
+          }
+        }
+      },
+      "ports": [
+        "clock",
+        "input"
+      ]
+    },
+    "loader": {
+      "binary": [
+        "/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/dot.elf"
+      ],
+      "ports": [
+        "clock",
+        "out",
+        "start",
+        "entry"
+      ]
+    },
+    "cpu_clock": {
+      "name": "clock_domain_config0",
+      "path": "clock_domain_config0",
+      "frequency": 100000000,
+      "factor": 1,
+      "ports": [
+        "out"
+      ]
+    },
+    "dpc_clock": {
+      "name": "clock_domain_config1",
+      "path": "clock_domain_config1",
+      "frequency": 50000000,
+      "factor": 1,
+      "ports": [
+        "out"
+      ]
+    },
+    "gdbserver": {
+      "enabled": false,
+      "port": 12345,
+      "default_hartid": ""
+    },
+    "gvsoc": {
+      "proxy": {
+        "enabled": false,
+        "port": 42951
+      },
+      "events": {
+        "enabled": true,
+        "include_raw": [
+          "/cpu/state",
+          "/cpu_clock/period",
+          "/dpc_clock/period",
+          "/cpu/irq_enable",
+          "/cpu/irq_enter",
+          "/cpu/irq_exit",
+          "/cpu_clock/period",
+          "/dpc_clock/period"
+        ],
+        "include_regex": [
+          "/cpu/pc$",
+          "/cpu/asm$",
+          "/cpu/label$",
+          "/cpu/mac_.*",
+          "/cpu/regfile/x5$",
+          "/dpc/.*",
+          "/cpu_clock/period$",
+          "/dpc_clock/period$",
+          "/cpu/.*power_trace$"
+        ],
+        "exclude_regex": [],
+        "format": "vcd",
+        "active": false,
+        "all": true,
+        "gtkw": false,
+        "gen_gtkw": true,
+        "files": [],
+        "traces": {},
+        "tags": [
+          "overview"
+        ],
+        "use-external-dumper": false
+      },
+      "include_dirs": [
+        "/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/models"
+      ],
+      "runner_module": "gv.gvsoc",
+      "cycles_to_seconds": "int(max(cycles * nb_cores / 5000000, 600))",
+      "werror": true,
+      "verbose": true,
+      "debug-mode": true,
+      "profile-mode": true,
+      "asserts-mode": false,
+      "launchers": {
+        "default": "gvsoc_launcher",
+        "profile": "gvsoc_launcher_profile",
+        "debug": "gvsoc_launcher_debug",
+        "asserts": "gvsoc_launcher_asserts"
+      },
+      "traces": {
+        "level": "debug",
+        "format": "long",
+        "float_hex": false,
+        "enabled": false,
+        "include_regex": [
+          "/cpu/insn$",
+          "/cpu/mac_timing$",
+          "/dpc/trace$"
+        ],
+        "exclude_regex": []
+      },
+      "systemc": false,
+      "wunconnected-padfun": false,
+      "memcheck": false,
+      "power": true,
+      "stats": false,
+      "stats_raw": false,
+      "stats_flat": false,
+      "platform_tree": "/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/lib/libplatform_tree_dpc_soc.so",
+      "runtime_config": "gvsoc_runtime_config.txt"
+    }
+  }
+}

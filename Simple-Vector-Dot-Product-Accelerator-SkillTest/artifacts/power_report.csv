@@ -1,0 +1,36 @@
+Power report start
+------------------
+
+Trace path; Dynamic power (W); Leakage power (W); Total (W); Percentage
+/power_trace; 0.000626440837; 0.000250000000; 0.000876440837; 1.0
+/cpu/power_trace; 0.000595859798; 0.000200000000; 0.000795859798; 0.908059
+/ram/power_trace; 0.000000000000; 0.000000000000; 0.000000000000; 0.000000
+/dpc/power_trace; 0.000033403905; 0.000050000000; 0.000083403905; 0.095162
+
+Trace path; Dynamic power (W); Leakage power (W); Total (W); Percentage
+/cpu/power_trace; 0.000595859798; 0.000200000000; 0.000795859798; 1.0
+
+Trace path; Dynamic power (W); Leakage power (W); Total (W); Percentage
+/bus/power_trace; 0.000000000000; 0.000000000000; 0.000000000000; 1.0
+
+Trace path; Dynamic power (W); Leakage power (W); Total (W); Percentage
+/ram/power_trace; 0.000000000000; 0.000000000000; 0.000000000000; 1.0
+
+Trace path; Dynamic power (W); Leakage power (W); Total (W); Percentage
+/dpc/power_trace; 0.000033403905; 0.000050000000; 0.000083403905; 1.0
+
+Trace path; Dynamic power (W); Leakage power (W); Total (W); Percentage
+/loader/power_trace; 0.000000000000; 0.000000000000; 0.000000000000; 1.0
+
+Trace path; Dynamic power (W); Leakage power (W); Total (W); Percentage
+/cpu_clock/power_trace; 0.000000000000; 0.000000000000; 0.000000000000; 1.0
+
+Trace path; Dynamic power (W); Leakage power (W); Total (W); Percentage
+/dpc_clock/power_trace; 0.000000000000; 0.000000000000; 0.000000000000; 1.0
+
+Trace path; Dynamic power (W); Leakage power (W); Total (W); Percentage
+/gdbserver/power_trace; 0.000000000000; 0.000000000000; 0.000000000000; 1.0
+
+
+
+

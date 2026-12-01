@@ -1,0 +1,286 @@
+make: Entering directory '/home/stvnpham/UREKA/gvsoc'
+cmake -S gvrun -B /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/gvrun -DCMAKE_BUILD_TYPE=Release \
+	-DCMAKE_INSTALL_PREFIX=/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (10.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/gvrun
+cmake --build /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/gvrun -j 8
+gmake[1]: Entering directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/gvrun'
+gmake[1]: Leaving directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/gvrun'
+cmake --install /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/gvrun
+-- Install configuration: "Release"
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/bin
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/bin/plprun
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/bin/gvwave
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/bin/gvrun
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/runner.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/systree.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/__pycache__
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/__pycache__/builder.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/__pycache__/attribute.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/__pycache__/tree_gen.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/__pycache__/parameter.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/__pycache__/runtime.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/__pycache__/config_gen.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/__pycache__/systree.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/__pycache__/utils.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/__pycache__/timing.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/diagram.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/config_gen.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/config.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/parameter.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/flash
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/flash/sections
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/flash/sections/app_binary.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/flash/sections/partition_table.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/flash/sections/raw.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/flash/sections/readfs.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/flash/sections/__init__.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/flash/sections/hostfs.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/flash/__init__.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/target_qualifiers.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/runners
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/runners/verilator.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/runners/__init__.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/header_gen.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/attribute.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/utils.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/builder.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/tree_gen.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/runtime.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/target.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/__main__.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/timing.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/gvrun/commands.py
+cmake -S config_tree -B /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/config_tree -DCMAKE_BUILD_TYPE=Release \
+	-DCMAKE_INSTALL_PREFIX=/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (8.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/config_tree
+cmake --build /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/config_tree -j 8
+gmake[1]: Entering directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/config_tree'
+gmake[1]: Leaving directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/config_tree'
+cmake --install /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/config_tree
+-- Install configuration: "Release"
+-- Up-to-date: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/.
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_environment_expression.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_pyright.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_children.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/snapshots
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/snapshots/registers_spi.json
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/snapshots/registers_xip.json
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/conftest.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_header_gen.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_dump.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_ref_proxy.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_condition.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_configs
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_configs/snitch
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_configs/snitch/snitch_testbench.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_configs/snitch/router_config.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_configs/snitch/snitch_core_config.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_configs/snitch/memory_config.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_configs/snitch/snitch_testbench_config.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_hal_gen.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_custom_alias.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_register_types.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_alias_validation.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_config.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_define_ops_expression.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_snitch_config.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_functional_expression.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/typecheck
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/typecheck/valid_usage.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/typecheck/invalid_usage.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/typecheck/__init__.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/__init__.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_validation.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/examples
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/examples/README.spi.md
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/examples/README.indirect.md
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/examples/README.xip.md
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./tests/test_default_factory.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./requirements.txt
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./CMakeLists.txt
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./.gitignore
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./pyproject.toml
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./.git
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/__pycache__
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/__pycache__/devices.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/__pycache__/md_parser.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/__pycache__/decorators.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/__pycache__/fields.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/__pycache__/dump.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/__pycache__/ref_proxy.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/__pycache__/config.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/__pycache__/utils.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/__pycache__/field_type_alias.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/__pycache__/__init__.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/__pycache__/register_field_types.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/__pycache__/register_types.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/register_types.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/devices.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/md_parser.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/decorators.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/ref_proxy.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/config.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/fields.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/mappings.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/header_gen.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/hal_gen.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/utils.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/register_field_types.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/__pycache__
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/__pycache__/environment.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/__pycache__/field_ref.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/__pycache__/functional.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/__pycache__/boolean.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/__pycache__/base.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/__pycache__/comparison.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/__pycache__/__init__.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/__pycache__/define_ops.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/__pycache__/numeric.cpython-312.pyc
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/base.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/define_ops.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/environment.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/field_ref.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/boolean.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/numeric.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/functional.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/__init__.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/expression/comparison.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/field_type_alias.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/__init__.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./config_tree/dump.py
+-- Installing: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/python/./README.md
+# Change directory to curdir to avoid issue with symbolic links.
+# Bake install/lib into the build RPATH so the generated model .so files
+# (installed as plain files, keeping their build RPATH) find the GVSoC
+# shared libraries at run time without LD_LIBRARY_PATH.
+cd /home/stvnpham/UREKA/gvsoc && cmake -S . -B /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework -DCMAKE_BUILD_TYPE=Release \
+	-DCMAKE_INSTALL_PREFIX=/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install \
+	-DCMAKE_BUILD_RPATH=/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/lib \
+	-DGVSOC_MODULES="/home/stvnpham/UREKA/gvsoc/engine/python;/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/core/models;/home/stvnpham/UREKA/gvsoc/pulp;/home/stvnpham/UREKA/gvsoc/pulp/targets;/home/stvnpham/UREKA/gvsoc/gvrun/python;/home/stvnpham/UREKA/gvsoc/config_tree;/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc;/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc" \
+	-DGVSOC_TARGETS="dpc_soc" \
+	-DCMAKE_SKIP_INSTALL_RPATH=false
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Generating GVSOC config to /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/gvsoc/configs/dpc_soc.config with command: 
+--     gapy --target=dpc_soc --target-dir=/home/stvnpham/UREKA/gvsoc/engine/python --target-dir=/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/core/models --target-dir=/home/stvnpham/UREKA/gvsoc/pulp --target-dir=/home/stvnpham/UREKA/gvsoc/pulp/targets --target-dir=/home/stvnpham/UREKA/gvsoc/gvrun/python --target-dir=/home/stvnpham/UREKA/gvsoc/config_tree --target-dir=/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc --target-dir=/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc --platform=gvsoc --builddir=/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/engine --installdir=/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/install/models --component-file=/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/gvsoc/configs/dpc_soc.config components --py-stack
+Generated /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/engine/memory/memory_config/memory_config.hpp
+Generated /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/engine/vp/clock_domain/clock_domain_config.hpp
+Generated /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/gvsoc/configs/dpc_soc.tree.cpp
+-- subdir: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/core/models bin: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/engine/module_0
+-- Ramulator not found (set RAMULATOR_HOME); skipping memory.ramulator
+-- subdir: /home/stvnpham/UREKA/gvsoc/pulp bin: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/engine/module_1
+-- subdir: /home/stvnpham/UREKA/gvsoc/pulp/targets bin: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/engine/module_2
+-- subdir: /home/stvnpham/UREKA/gvsoc/gvrun/python bin: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/engine/module_2
+-- subdir: /home/stvnpham/UREKA/gvsoc/config_tree bin: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/engine/module_2
+-- subdir: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc bin: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/engine/module_3
+-- subdir: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc bin: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework/engine/module_3
+-- Configuring done (11.4s)
+-- Generating done (0.5s)
+-- Build files have been written to: /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework
+cd /home/stvnpham/UREKA/gvsoc && cmake --build /home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework -j 8
+gmake[1]: Entering directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[2]: Entering directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Entering directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Entering directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Entering directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Entering directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Entering directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Leaving directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Leaving directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Leaving directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Leaving directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Leaving directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Entering directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Entering directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Entering directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Entering directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Entering directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+[  1%] Building CXX object engine/engine/CMakeFiles/gvsoc_asserts.dir/src/component.cpp.o
+[  1%] Building CXX object engine/engine/CMakeFiles/gvsoc.dir/src/component.cpp.o
+[  1%] Building CXX object engine/engine/CMakeFiles/gvsoc.dir/src/ports.cpp.o
+[  1%] Building CXX object engine/engine/CMakeFiles/gvsoc_debug.dir/src/component.cpp.o
+[  1%] Building CXX object engine/engine/CMakeFiles/gvsoc_asserts.dir/src/ports.cpp.o
+[  1%] Building CXX object engine/engine/CMakeFiles/gvsoc_profile.dir/src/component.cpp.o
+[  1%] Building CXX object engine/engine/CMakeFiles/gvsoc.dir/src/top.cpp.o
+[  1%] Building CXX object engine/CMakeFiles/platform_tree_dpc_soc.dir/__/gvsoc/configs/dpc_soc.tree.cpp.o
+ccache: error: Read-only file system
+ccache: error: Read-only file system
+ccache: error: Read-only file system
+ccache: error: Read-only file system
+ccache: error: Read-only file system
+ccache: error: Read-only file system
+ccache: error: Read-only file system
+ccache: error: Read-only file system
+gmake[3]: *** [engine/engine/CMakeFiles/gvsoc.dir/build.make:90: engine/engine/CMakeFiles/gvsoc.dir/src/ports.cpp.o] Error 1
+gmake[3]: *** [engine/CMakeFiles/platform_tree_dpc_soc.dir/build.make:76: engine/CMakeFiles/platform_tree_dpc_soc.dir/__/gvsoc/configs/dpc_soc.tree.cpp.o] Error 1
+gmake[3]: *** [engine/engine/CMakeFiles/gvsoc_asserts.dir/build.make:76: engine/engine/CMakeFiles/gvsoc_asserts.dir/src/component.cpp.o] Error 1
+gmake[3]: *** [engine/engine/CMakeFiles/gvsoc_debug.dir/build.make:76: engine/engine/CMakeFiles/gvsoc_debug.dir/src/component.cpp.o] Error 1
+gmake[3]: Leaving directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: Leaving directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: *** Waiting for unfinished jobs....
+gmake[3]: *** Waiting for unfinished jobs....
+gmake[3]: *** [engine/engine/CMakeFiles/gvsoc_asserts.dir/build.make:90: engine/engine/CMakeFiles/gvsoc_asserts.dir/src/ports.cpp.o] Error 1
+gmake[3]: *** [engine/engine/CMakeFiles/gvsoc.dir/build.make:104: engine/engine/CMakeFiles/gvsoc.dir/src/top.cpp.o] Error 1
+gmake[3]: Leaving directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[3]: *** [engine/engine/CMakeFiles/gvsoc.dir/build.make:76: engine/engine/CMakeFiles/gvsoc.dir/src/component.cpp.o] Error 1
+gmake[3]: Leaving directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[2]: *** [CMakeFiles/Makefile2:2227: engine/engine/CMakeFiles/gvsoc_debug.dir/all] Error 2
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/Makefile2:2019: engine/CMakeFiles/platform_tree_dpc_soc.dir/all] Error 2
+gmake[2]: *** [CMakeFiles/Makefile2:2071: engine/engine/CMakeFiles/gvsoc.dir/all] Error 2
+gmake[3]: *** [engine/engine/CMakeFiles/gvsoc_profile.dir/build.make:76: engine/engine/CMakeFiles/gvsoc_profile.dir/src/component.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:2123: engine/engine/CMakeFiles/gvsoc_asserts.dir/all] Error 2
+gmake[3]: *** Waiting for unfinished jobs....
+[  2%] Building CXX object engine/engine/CMakeFiles/gvsoc_profile.dir/src/ports.cpp.o
+ccache: error: Read-only file system
+gmake[3]: *** [engine/engine/CMakeFiles/gvsoc_profile.dir/build.make:90: engine/engine/CMakeFiles/gvsoc_profile.dir/src/ports.cpp.o] Error 1
+gmake[3]: Leaving directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[2]: *** [CMakeFiles/Makefile2:2175: engine/engine/CMakeFiles/gvsoc_profile.dir/all] Error 2
+gmake[2]: Leaving directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+gmake[1]: *** [Makefile:136: all] Error 2
+gmake[1]: Leaving directory '/home/stvnpham/UREKA/gvsoc/vector-dot-gvsoc/build/framework'
+make: *** [Makefile:95: build] Error 2
+make: Leaving directory '/home/stvnpham/UREKA/gvsoc'

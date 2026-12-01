@@ -1,0 +1,4 @@
+/build/
+__pycache__/
+!/artifacts/power_report.csv
+!/artifacts/gvsoc_config.json
