@@ -1,6 +1,6 @@
 # GVSoC source catalogue
 
-Use this catalogue to locate relevant evidence. Groups describe source roles, not a required investigation order. Prefer the revision matching the active simulation environment; links to latest documentation may describe a different revision.
+Use this catalogue to locate GVSoC-specific evidence, including online sources when local investigation needs supplementation. Select relevant sources freely; groups describe source roles, not a required investigation order. Check revision compatibility with the active environment.
 
 ## A. Framework and integration
 
@@ -39,12 +39,12 @@ Use this catalogue to locate relevant evidence. Groups describe source roles, no
 ### GVSoC Core
 - Repository: https://github.com/gvsoc/gvsoc-core
 - Contains: reusable CPU, memory, interconnect, device and utility models, debugging support and concrete examples of framework usage.
-- Evidence role: working implementation patterns, model reuse and comparison with similar components. A single model does not establish universal framework semantics.
+- Evidence role: GVSoC modeling patterns, model reuse and component integration. A single model does not establish universal framework semantics.
 
 ### GVSoC PULP
 - Repository: https://github.com/gvsoc/gvsoc-pulp
 - Contains: PULP-specific processors, platforms, targets, models, examples and tests.
-- Evidence role: platform integration and complex SoC implementations. Distinguish PULP-specific behavior from general GVSoC requirements.
+- Evidence role: GVSoC platform modeling and integration examples, not recommendations for SoC architecture. Distinguish PULP-specific behavior from general GVSoC requirements.
 
 ## D. Runtime and user operation
 
@@ -58,7 +58,7 @@ Use this catalogue to locate relevant evidence. Groups describe source roles, no
 ### GVSoC paper
 - https://arxiv.org/abs/2201.08166
 - Contains: simulator design goals, event-driven modeling, architecture, simulation philosophy and design-space exploration context.
-- Evidence role: conceptual background, not authority for current API signatures or CLI options.
+- Evidence role: GVSoC simulator concepts, not SoC design guidance or authority for current API signatures or CLI options.
 
 ## Project-local evidence
 
@@ -68,4 +68,4 @@ The active project's source, build configuration, dependency revisions, tests, p
 
 - Repository layouts and documentation paths may change. Discover actual locations in the accessible checkout rather than assuming the paths above exist.
 - If documentation and implementation disagree, investigate revision differences, local modifications, intended semantics and possible bugs. Report material unresolved conflicts.
-- When local sources are unavailable, consult accessible official sources at the matching revision where possible and qualify any conclusions that cannot be verified against the active environment.
+- When local evidence is unavailable, insufficient, or needs verification, consult relevant online sources. Use matching revisions where possible and qualify conclusions that cannot be verified against the active environment.
