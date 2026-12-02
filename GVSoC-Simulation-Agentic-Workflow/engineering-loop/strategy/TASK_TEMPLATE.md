@@ -2,7 +2,8 @@
 
 Type: [IMPLEMENTATION | EXPERIMENT | DEBUG | INVESTIGATION | VALIDATION]
 
-<!-- Select the primary intent; combinations are allowed. Classifiers do not prescribe execution steps.
+<!-- Strategy Layer authoring notes — remove this comment from instantiated tasks.
+Select the primary intent; combinations are allowed. Classifiers do not prescribe execution steps.
 IMPLEMENTATION: realize or modify a design.
 EXPERIMENT: run simulations or collect measurements.
 DEBUG: identify and resolve a defect.
@@ -13,8 +14,7 @@ Strategy Layer: complete the specification with the Engineer. Keep it concise.
 Objective and acceptance criteria are essential. Include other sections as relevant.
 Reference existing project context rather than duplicating it.
 Engineer authorization and explicit task identification are required before execution.
-Engineering Layer: preserve the agreed specification. Record authorized changes explicitly.
-Complete or update the engineering report; remove unused placeholders.
+Keep the report headings and prompts below for the Engineering Layer. Remove unused specification placeholders.
 -->
 
 ## Objective
@@ -56,7 +56,7 @@ FAILED: the objective could not be achieved within the authorized scope. -->
 
 ### Work and findings
 
-[Work performed, significant implementation choices, supporting experiments, and findings.]
+[Work performed, significant implementation choices, supporting experiments, and findings. Preserve the agreed specification and record authorized changes explicitly.]
 
 ### Verification
 
@@ -68,7 +68,7 @@ FAILED: the objective could not be achieved within the authorized scope. -->
 
 ### Issues and follow-up
 
-[Failures, limitations, pending work, and decisions requiring review. Include sufficient state to resume when needed.]
+[Failures, limitations, pending work, context gaps or stale navigation, and decisions requiring review. Include sufficient state to resume when needed. The Strategy Layer maintains persistent context.]
 
 ### Harness feedback (optional)
 

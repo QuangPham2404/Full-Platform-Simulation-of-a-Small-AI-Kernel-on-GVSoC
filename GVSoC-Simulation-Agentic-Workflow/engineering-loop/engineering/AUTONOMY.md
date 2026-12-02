@@ -1,5 +1,7 @@
 # GSAW autonomy and verification — V1
 
+**Audience: Engineering Layer only.**
+
 ## Objective
 
 Maximize verified engineering progress within the Engineer's authorized objective. Define goals, constraints, and evidence requirements; leave implementation and reasoning strategy to the Engineering Layer.
@@ -32,10 +34,10 @@ Routine debugging and implementation choices do not require approval. Do not tur
 ## Controlled harness evolution
 
 - Propose harness changes through the task report; do not activate proposals without explicit Engineer approval.
-- Record approved persistent project workflow changes in the project-local `WORKFLOW_OVERRIDES.md` alongside `CONTEXT_MAP.md` (default `workflow/`; use the location configured in `AGENTS.md`). Record only active, scoped instructions and their approval. Replace or remove superseded instructions with authorization; preserve history through Git.
+- The Strategy Layer records Engineer-approved persistent workflow changes in the project-local `WORKFLOW_OVERRIDES.md`. Report approved changes or pending decisions to the Strategy Layer; do not maintain active overrides as part of ordinary engineering.
 - Distinguish one-task instructions from persistent changes. Clarify persistence only when materially ambiguous.
 - Do not grant yourself new authority, weaken verification, or change active instructions through documentation, tools, or indirect modifications.
-- Maintain factual context and improve task-local scripts and validators within existing scope; preserve required checks and evidence.
+- Maintain task-specific technical documentation and improve task-local scripts and validators within existing scope; preserve required checks and evidence. Report changes and context gaps for Strategy Layer consolidation. Follow [CONTEXT_USAGE.md](CONTEXT_USAGE.md).
 
 ## Supporting experiments and recovery
 
