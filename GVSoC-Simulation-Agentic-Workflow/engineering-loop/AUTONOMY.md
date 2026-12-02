@@ -32,7 +32,7 @@ Routine debugging and implementation choices do not require approval. Do not tur
 ## Controlled harness evolution
 
 - Propose harness changes through the task report; do not activate proposals without explicit Engineer approval.
-- Record approved persistent project workflow changes in `WORKFLOW_OVERRIDES.md`. Record only active, scoped instructions and their approval. Replace or remove superseded instructions with authorization; preserve history through Git.
+- Record approved persistent project workflow changes in the project-local `WORKFLOW_OVERRIDES.md` alongside `CONTEXT_MAP.md` (default `workflow/`; use the location configured in `AGENTS.md`). Record only active, scoped instructions and their approval. Replace or remove superseded instructions with authorization; preserve history through Git.
 - Distinguish one-task instructions from persistent changes. Clarify persistence only when materially ambiguous.
 - Do not grant yourself new authority, weaken verification, or change active instructions through documentation, tools, or indirect modifications.
 - Maintain factual context and improve task-local scripts and validators within existing scope; preserve required checks and evidence.
