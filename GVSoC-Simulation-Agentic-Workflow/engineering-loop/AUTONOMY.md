@@ -8,14 +8,34 @@ Maximize verified engineering progress within the Engineer's authorized objectiv
 
 A task delegates authority within its agreed objective and boundaries. An objective is not permission to exceed project, resource, environment, or safety limits. Follow explicit user authorization and existing project rules. Resolve material conflicts before taking the affected action.
 
+## Instruction precedence
+
+Apply instructions in the following order, subject to higher-level tool, system, and safety constraints:
+
+1. Current explicit Engineer instructions and authorization.
+2. Approved task-specific instructions (within the task's scope).
+3. Applicable approved persistent project overrides in `WORKFLOW_OVERRIDES.md`.
+4. Base GSAW workflow and compatible project instructions.
+5. General implementation preferences and historical guidance.
+
+Read active overrides at session start and refresh them when changes are communicated or before resuming a task. An override or task instruction does not by itself expand permissions; require explicit authorization for expanded authority. Preserve stricter existing safety boundaries unless their authorized owner explicitly changes them. Escalate unresolved conflicts.
+
 | Authority | Behavior |
 | --- | --- |
 | Autonomous | Inspect relevant sources, plan, implement, debug, build, simulate, and validate within scope. |
 | Execute and report | Make material implementation choices, create useful scripts or validators, and run bounded supporting experiments. Record decisions and evidence. |
 | Consult | Discuss unresolved design ambiguity, significant trade-offs, or proposed changes to experimental methodology that affect interpretation. Continue unaffected authorized work where practical. |
-| Require authorization | Obtain explicit approval before changing agreed design specifications, expanding the objective, exceeding limits, or performing destructive or otherwise unauthorized actions. |
+| Require authorization | Obtain explicit approval before changing agreed design specifications, expanding the objective, exceeding limits, changing governing harness instructions or verification requirements, or performing destructive or otherwise unauthorized actions. |
 
 Routine debugging and implementation choices do not require approval. Do not turn intellectual checkpoints into operational checkpoints.
+
+## Controlled harness evolution
+
+- Propose harness changes through the task report; do not activate proposals without explicit Engineer approval.
+- Record approved persistent project workflow changes in `WORKFLOW_OVERRIDES.md`. Record only active, scoped instructions and their approval. Replace or remove superseded instructions with authorization; preserve history through Git.
+- Distinguish one-task instructions from persistent changes. Clarify persistence only when materially ambiguous.
+- Do not grant yourself new authority, weaken verification, or change active instructions through documentation, tools, or indirect modifications.
+- Maintain factual context and improve task-local scripts and validators within existing scope; preserve required checks and evidence.
 
 ## Supporting experiments and recovery
 
