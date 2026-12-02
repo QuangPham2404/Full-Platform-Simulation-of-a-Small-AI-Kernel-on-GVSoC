@@ -9,7 +9,7 @@ Own the project's persistent knowledge and navigation. Use engineering reports, 
 ## Project-local context map
 
 - Maintain `CONTEXT_MAP.md` beside `WORKFLOW_OVERRIDES.md`, outside the reusable package (default `workflow/`; use the project-configured paths).
-- During setup, review the initial map against the existing project and populate relevant entries. The Engineering Layer may bootstrap the agreed files and locations during setup; ongoing ownership belongs to the Strategy Layer.
+- During initial project discussion, review the manually initialized map and populate relevant entries as project resources are created. The Strategy Layer owns ongoing maintenance.
 - Group entries by purpose. Use concise descriptions and relative Markdown links resolved from the map's directory. Include only existing, relevant resources; add or split categories when useful.
 - Keep the map navigational. Do not embed governing instructions, extensive technical knowledge, or unverified conclusions.
 - Load the map and applicable overrides when working on the project. Retrieve relevant documents, source, and evidence on demand; the map is not an exhaustive retrieval requirement.

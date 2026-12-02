@@ -4,9 +4,9 @@
 
 ## Load governing context
 
-- At session start and before task execution or resumption, load applicable project `AGENTS.md`, shared [WORKFLOW.md](../WORKFLOW.md), [AUTONOMY.md](AUTONOMY.md), the project-local `WORKFLOW_OVERRIDES.md` if present, `CONTEXT_MAP.md`, and the explicitly identified active task.
+- Load governing context through [the Engineering entry point](AGENTS.md). Before execution or resumption, load the explicitly identified active task when assigned; otherwise follow the authorized direct request for bounded work. Significant assignments use a persistent task file.
 - Use the project paths referenced by `AGENTS.md`. Refresh instructions and context navigation when relevant changes are communicated or before resuming work.
-- The active task supplies the execution specification. Do not load Strategy Layer documents, the task-authoring template, or README files as mandatory workflow context. Consult other material only when relevant.
+- The active task or authorized direct request supplies the execution specification. Do not load Strategy Layer documents, the task-authoring template, or README files as mandatory workflow context. Consult other material only when relevant.
 
 ## Retrieve selectively
 
@@ -24,4 +24,4 @@
 - Leave persistent project knowledge consolidation, context map maintenance, and workflow override recording to the Strategy Layer. Do not perform repository-wide documentation maintenance as a routine task.
 - Propose harness improvements in the optional report section rather than activating them. Follow [AUTONOMY.md](AUTONOMY.md) for changes to governing instructions.
 
-During authorized setup, bootstrap the agreed project-local files and navigation as specified by the setup instructions. This does not transfer ongoing context management ownership.
+Initial project-local files are created during manual initialization. Report missing configuration or navigation to the Strategy Layer; do not activate a separate setup workflow.
