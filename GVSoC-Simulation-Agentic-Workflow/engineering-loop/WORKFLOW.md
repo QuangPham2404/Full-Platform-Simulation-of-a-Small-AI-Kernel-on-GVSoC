@@ -52,7 +52,7 @@ Use GitHub as the initial shared communication channel.
 
 - Use a persistent task file for each significant engineering assignment. Keep the agreed specification intact; append or update the execution report. Record approved specification changes explicitly.
 - Start or resume the task identified by the Engineer or Strategy Layer under the Engineer's authorization. Do not infer authorization from a file's presence or modification time.
-- Load the project entry instructions and active project workflow overrides, if present, before executing or resuming work. Retrieve other relevant project context as needed.
+- Load the project entry instructions, active project workflow overrides if present, and `CONTEXT_MAP.md` before executing or resuming work. Retrieve other relevant project context as needed following [CONTEXT.md](CONTEXT.md).
 - Choose the execution strategy freely. Planning, implementation, simulation, debugging, verification, and analysis are capabilities, not mandatory sequential stages.
 - Return completed or partial work with evidence. Identify genuine blockers without waiting for routine operational approval.
 - Review the outcome at the strategy level before selecting a new engineering direction.
@@ -72,7 +72,7 @@ The task owner remains accountable for delegated work, inherited authority, isol
 
 ## Project workflow adaptations
 
-- Record explicitly approved persistent workflow changes in the project's `WORKFLOW_OVERRIDES.md`, not the reusable package. See [README.md](README.md) for the convention.
+- Record explicitly approved persistent workflow changes in the project's `WORKFLOW_OVERRIDES.md`, alongside `CONTEXT_MAP.md` in the project workflow directory (default `workflow/`), outside the reusable package.
 - Apply relevant approved overrides to the base workflow. Apply task-specific instructions only to their authorized task.
 - Follow the precedence and authorization rules in [AUTONOMY.md](AUTONOMY.md). Do not infer persistent changes from temporary requests or agent proposals.
 
