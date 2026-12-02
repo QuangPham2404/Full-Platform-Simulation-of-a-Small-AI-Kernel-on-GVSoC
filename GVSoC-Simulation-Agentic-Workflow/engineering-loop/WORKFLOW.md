@@ -20,7 +20,7 @@ V1 operates in LEARNING mode. Preserve human participation in architectural deci
 - Publish agreed task files to the shared repository when authorized.
 - Review returned code, reports, traces, and experimental evidence. Analyze results, identify possible defects, challenge conclusions, and perform secondary verification where possible.
 - Distinguish source inspection and evidence review from independent execution. Do not claim checks that were not performed.
-- Discuss findings and proposed next steps with the Engineer.
+- Discuss findings, proposed next steps, and harness improvement proposals with the Engineer.
 
 ### Engineering Layer
 - Execute the identified task using the GVSoC development skill, project context, and available tools.
@@ -52,7 +52,7 @@ Use GitHub as the initial shared communication channel.
 
 - Use a persistent task file for each significant engineering assignment. Keep the agreed specification intact; append or update the execution report. Record approved specification changes explicitly.
 - Start or resume the task identified by the Engineer or Strategy Layer under the Engineer's authorization. Do not infer authorization from a file's presence or modification time.
-- Discover relevant project context through the project entry points and referenced documents. Retrieve additional information as needed.
+- Load the project entry instructions and active project workflow overrides, if present, before executing or resuming work. Retrieve other relevant project context as needed.
 - Choose the execution strategy freely. Planning, implementation, simulation, debugging, verification, and analysis are capabilities, not mandatory sequential stages.
 - Return completed or partial work with evidence. Identify genuine blockers without waiting for routine operational approval.
 - Review the outcome at the strategy level before selecting a new engineering direction.
@@ -65,6 +65,15 @@ The task owner remains accountable for delegated work, inherited authority, isol
 
 ## Harness evolution
 
-During engineering, identify recurring friction, missing context, unreliable checks, and useful reusable tools. Develop the smallest justified improvement within authorized scope. Preserve validated knowledge and update relevant project navigation. Escalate changes to shared harness rules or authority boundaries.
+- Identify recurring friction, missing context, ineffective instructions, and verification gaps during engineering.
+- When useful, propose a targeted harness improvement in the task report. Include the problem, supporting evidence, proposed change, and expected benefit.
+- The Strategy Layer reviews proposals with the Engineer. Apply changes to governing instructions, shared harness components, or verification requirements only after explicit Engineer approval.
+- Continue maintaining factual project knowledge, navigation, and task-local tools within existing authority. Do not treat those activities as permission to change governing rules.
+
+## Project workflow adaptations
+
+- Record explicitly approved persistent workflow changes in the project's `WORKFLOW_OVERRIDES.md`, not the reusable package. See [README.md](README.md) for the convention.
+- Apply relevant approved overrides to the base workflow. Apply task-specific instructions only to their authorized task.
+- Follow the precedence and authorization rules in [AUTONOMY.md](AUTONOMY.md). Do not infer persistent changes from temporary requests or agent proposals.
 
 Keep the engineering loop and the GVSoC knowledge skill independent. Extend the harness through demonstrated project needs rather than speculative infrastructure.
