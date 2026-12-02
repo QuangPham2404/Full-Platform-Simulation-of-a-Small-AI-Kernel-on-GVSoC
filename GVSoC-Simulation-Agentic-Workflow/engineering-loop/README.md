@@ -1,6 +1,6 @@
 # GSAW engineering loop — V1
 
-**Status:** Stage 1 implemented; task/context contracts and package integration pending.
+**Status:** Stages 1–2 implemented; package integration pending.
 
 This package defines the LEARNING-mode engineering loop. It complements the separately installed [GVSoC development skill](../gvsoc-development-skill/).
 
@@ -10,10 +10,32 @@ This package defines the LEARNING-mode engineering loop. It complements the sepa
 | --- | --- |
 | [WORKFLOW.md](WORKFLOW.md) | Roles, task collaboration, flexible execution, and controlled harness evolution |
 | [AUTONOMY.md](AUTONOMY.md) | Authority, instruction precedence, verification, Git safety, and escalation |
+| [TASK_TEMPLATE.md](TASK_TEMPLATE.md) | Task specification and engineering report |
+| [CONTEXT.md](CONTEXT.md) | Context map, progressive retrieval, and maintenance |
 
-## Project workflow overrides
+## Project-local workflow configuration
 
-`WORKFLOW_OVERRIDES.md` is a project-local document, not a file shipped in this reusable package. Create it in the deployed project root during setup or when the first persistent workflow change is approved. Reference its location directly in the project's `AGENTS.md`.
+The following is the default deployed layout, not a mandatory project structure:
+
+```text
+project/
+├── AGENTS.md
+├── README.md
+└── workflow/
+    ├── WORKFLOW_OVERRIDES.md
+    ├── CONTEXT_MAP.md
+    └── engineering-loop/  # reusable package
+```
+
+Both configuration files are initialized in the project, outside the reusable package. `AGENTS.md` references their actual locations. The README is human-facing and is not required agent startup reading.
+
+### Project context map
+
+`CONTEXT_MAP.md` is a concise project-specific index of existing specifications, decisions, tasks, source code, experiments, evidence, and tools. The agent loads the map at startup, retrieves relevant resources selectively, and maintains factual navigation as the project evolves. It does not contain governing instructions. See [CONTEXT.md](CONTEXT.md) for the contract.
+
+### Project workflow overrides
+
+`WORKFLOW_OVERRIDES.md` is a project-local document, not a file shipped in this reusable package. Initialize it alongside `CONTEXT_MAP.md` during setup, using the project's configured workflow directory (default `workflow/`). Reference its location directly in the project's `AGENTS.md`.
 
 Use it to record active, explicitly Engineer-approved deviations from base GSAW guidance, such as artifact placement, repository conventions, and reporting formats. Do not copy the entire base workflow into this file.
 
@@ -40,4 +62,4 @@ The Engineering Layer may propose improvements in its task report. The Strategy 
 
 ## Remaining integration
 
-Stage 2 will add the task template (including optional harness feedback) and context management contract. Stage 3 will add the project entry-point template and setup instructions, including mandatory discovery of active overrides. Installation and usage instructions will be completed during package integration.
+Stage 3 will add the project entry-point template and setup instructions, including initialization and mandatory discovery of the context map and active overrides. Installation and usage instructions will be completed during package integration.
