@@ -1,10 +1,28 @@
 # GVSoC Simulation Agentic Workflow (GSAW)
 
-**Status: GVSoC development skill V1 implemented and initially tested; engineering loop under development.**
+**Status: GSAW V1 implemented; core end-to-end proof of concept successful. Moving into GVSoC learning projects.**
 
 GSAW is a proposed researcher-operated workflow for developing and running GVSoC simulations with AI coding agents. It aims to reduce time spent locating framework-specific APIs, implementing models, and debugging simulation code, while leaving architecture decisions and interpretation of results with the engineer.
 
 The idea arose during the GVSoC tutorial and dot-product accelerator milestones of the URECA project *Full-Platform Simulation of a Small AI Kernel on GVSoC*. GSAW is proposed as a complementary workstream alongside the original SoC, AI-kernel, and roofline-analysis work.
+
+## Progress
+
+### GSAW V1 — Completed (December 2026)
+
+The first proof of concept is complete. Both the GVSoC development skill and the engineering loop are implemented and have been exercised together successfully in a simple matrix-vector multiplication validation project.
+
+- The GVSoC development skill was initially validated independently on the vector dot-product accelerator.
+- The integrated engineering loop successfully supported two consecutive tasks: implementing a 4 × 4 matrix-vector multiplication accelerator and extending it to 16 × 16.
+- The Strategy and Engineering Layers understood their respective responsibilities, and both initial implementation and incremental development worked as intended.
+- The Engineering Layer independently introduced an additional edge-case test beyond the explicit task specification, strengthening correctness verification and demonstrating useful autonomy within scope.
+- The Strategy Layer reviewed the returned implementation and evidence.
+
+The core end-to-end engineering loop PoC is considered successful. This establishes initial feasibility, rather than general reliability across complex projects. Persistent context consolidation and context-map maintenance remain to be exercised; the workflow override mechanism was not tested because no persistent workflow change was needed for this simple project.
+
+### Next steps
+
+Shift the primary focus to learning GVSoC, computer architecture, and hardware–software co-design. Use GSAW V1 in real learning projects and progressively refine the skill and engineering loop in response to observed engineering needs, context-management issues, and verification gaps. Avoid further speculative harness development before practical experience justifies it.
 
 ## Documents
 
@@ -14,6 +32,7 @@ The idea arose during the GVSoC tutorial and dot-product accelerator milestones 
 | [GSAW_INITIAL_IDEA.md](GSAW_INITIAL_IDEA.md) | First-version architecture, workflow, proof of concept, and possible extensions |
 | [MOCKUP_SKILLS.md](MOCKUP_SKILLS.md) | Historical draft of the GVSoC-specific knowledge guidance |
 | [gvsoc-development-skill/](gvsoc-development-skill/) | Installable GVSoC development skill package |
+| [engineering-loop/](engineering-loop/) | GSAW V1 engineering workflow package, installation, and usage |
 
 The immediate proposal is deliberately modest: start with GVSoC-specific knowledge guidance and an engineer-to-agent implementation/simulation loop. More advanced features such as MCP, RAG, and extended agent orchestration can be evaluated later if useful.
 
@@ -80,4 +99,4 @@ The skill can also be used independently for GVSoC implementation questions or d
 
 The [dot-product accelerator SkillTest](../Simple-Vector-Dot-Product-Accelerator-SkillTest/) demonstrates the skill on an independently developed implementation of a heterogeneous RISC-V SoC. The committed [verification report](../Simple-Vector-Dot-Product-Accelerator-SkillTest/REPORT.md) documents successful functional tests, 115 MMIO transactions, 48 accelerator MAC steps, 51 CPU MAC writebacks, and component-level power accounting. The hierarchy-root power reconciliation remains unresolved.
 
-This establishes initial feasibility, not a controlled measurement of the skill's effectiveness. Further refinement will be driven by practical deployment on more complex GVSoC projects. The engineering loop is a separate GSAW component and remains under development.
+This establishes initial feasibility, not a controlled measurement of the skill's effectiveness. Further refinement will be driven by practical deployment on more complex GVSoC projects. The [engineering loop](engineering-loop/) is a separate GSAW component that has since been implemented and exercised together with the skill in the V1 proof of concept described above.
