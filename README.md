@@ -17,6 +17,25 @@ References:
 - [3] Zhang et al., "1024 RV-Cores Shared-L1 Cluster," arXiv:2408.08882, 2024. 
 - [4] Kim et al., "OpenVLA," CoRL 2024, arXiv:2406.09246.
 
+## Planning
+
+| Section | Milestone | Objective |
+| --- | --- | --- |
+| Software | S1 — Understand LLM fundamentals | Understand the mathematics and implementation of linear layers and attention mechanisms. |
+| Software | S2 — Understand MobileLLM | Study its architectural innovations and their implications for linear layers and attention. |
+| Software | S3 — Define target workloads | Identify and specify the representative linear layer and attention block to port. |
+| Porting | P1 — Study computational details | Investigate the detailed mathematics and relevant reference implementations. |
+| Porting | P2 — Implement in C | Develop straightforward, hardware-independent implementations of both workloads. |
+| Porting | P3 — Software preflight testing | Verify numerical correctness against a trusted reference implementation. |
+| Hardware | H1 — Understand PULP architecture | Study PULP architectural fundamentals and available designs in gvsoc-pulp. |
+| Hardware | H2 — Select and study baseline SoC | Choose a suitable SoC and understand its architectural characteristics. |
+| Hardware | H3 — Hardware preflight testing | Configure, build and validate the baseline SoC in GVSoC. |
+| Integration | I1 — Software–hardware integration | Deploy the C workloads onto the simulated SoC and resolve integration issues. |
+| Integration | I2 — Simulation and data collection | Collect per-kernel cycle counts, applicable L1 cache miss statistics, DMA traffic and other relevant performance metrics; produce plots. |
+| Integration | I3 — Performance analysis | Construct a roofline model, compare analytical and simulated performance, document divergences and identify bottlenecks. |
+
+The software and porting milestones and the hardware milestones can progress in parallel, with hardware constraints informing workload specifications. Both streams converge at integration. Hardware acceleration and optimization are deferred to a subsequent research phase informed by the baseline characterization.
+
 ## Documents and Links
 
 Project master doc: https://docs.google.com/document/d/1LZnBdEvRDB4BJf7hiUtCkrMXXYdT8scSYpM83jVa9sc/edit?tab=t.0
