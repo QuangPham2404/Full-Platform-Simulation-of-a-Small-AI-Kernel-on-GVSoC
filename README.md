@@ -34,22 +34,40 @@ References:
 
 ## Planning
 
-| Section | Milestone | Objective |
+| Section | Milestone | Objective / completion criterion |
 | --- | --- | --- |
-| Software | S1 — Understand LLM fundamentals | Understand the mathematics and implementation of linear layers and attention mechanisms. |
-| Software | S2 — Understand MobileLLM | Study its architectural innovations and their implications for linear layers and attention. |
-| Software | S3 — Define target workloads | Identify and specify the representative linear layer and attention block to port. |
-| Porting | P1 — Study computational details | Investigate the detailed mathematics and relevant reference implementations. |
-| Porting | P2 — Implement in C | Develop straightforward, hardware-independent implementations of both workloads. |
-| Porting | P3 — Software preflight testing | Verify numerical correctness against a trusted reference implementation. |
-| Hardware | H1 — Understand PULP architecture | Study PULP architectural fundamentals and available designs in gvsoc-pulp. |
-| Hardware | H2 — Select and study baseline SoC | Choose a suitable SoC and understand its architectural characteristics. |
-| Hardware | H3 — Hardware preflight testing | Configure, build and validate the baseline SoC in GVSoC. |
-| Integration | I1 — Software–hardware integration | Deploy the C workloads onto the simulated SoC and resolve integration issues. |
-| Integration | I2 — Simulation and data collection | Collect per-kernel cycle counts, applicable L1 cache miss statistics, DMA traffic and other relevant performance metrics; produce plots. |
-| Integration | I3 — Performance analysis | Construct a roofline model, compare analytical and simulated performance, document divergences and identify bottlenecks. |
+| Software | S1 — Understand attention fundamentals | Understand linear projections, scaled dot-product attention, causal masking, softmax, and tensor dimensions. Implement small numerical exercises to verify understanding. |
+| Software | S2 — Understand MHA, GQA, and MQA | Derive their head mappings, projection parameter counts, operation counts, and KV-cache requirements. Understand prefill and decoding. |
+| Software | S3 — Define target workloads | Specify the attention-module boundary, inference mode, tensor dimensions, precision, and controlled experimental variables using MobileLLM as a reference and accounting for SoC constraints. |
+| Porting | P1 — Implement shared attention routines | Develop and verify foundational C routines for linear projections, matrix operations, masking, and softmax. |
+| Porting | P2 — Implement and validate MHA | Assemble the baseline attention module with configurable query and KV head counts; verify outputs against an independent numerical reference. |
+| Porting | P3 — Extend and validate GQA and MQA | Reuse the shared implementation with grouped and single KV-head configurations; independently verify numerical correctness for each mechanism. |
+| Hardware | H1 — Understand PULP architecture | Study RISC-V cores, compute clusters, memory hierarchy, interconnect, and DMA in available gvsoc-pulp designs. |
+| Hardware | H2 — Select and configure baseline SoC | Choose an existing SoC, document its compute resources, frequencies, memory capacities, and bandwidth limits, and establish the software toolchain. |
+| Hardware | H3 — Validate simulation and profiling | Run a representative C test workload and verify execution, cycle measurement, and available memory-traffic statistics; establish compute and bandwidth ceilings for roofline analysis. |
+| Analysis | A1 — Characterize MHA | Port the validated MHA workload to the baseline SoC, collect execution and memory statistics, calculate arithmetic intensity, and compare achieved performance against the roofline bound. |
+| Analysis | A2 — Characterize GQA | Run the validated GQA workload on the same SoC under controlled conditions, collect equivalent statistics, and compare against its analytical performance bound. |
+| Analysis | A3 — Characterize MQA | Repeat the simulation and roofline analysis for MQA using the same experimental methodology. |
+| Analysis | A4 — Conduct comparative analysis | Compare all three mechanisms in terms of latency, throughput, operation counts, memory footprint, traffic, arithmetic intensity, and roofline efficiency; explain differences and document architectural bottlenecks. |
 
-The software and porting milestones and the hardware milestones can progress in parallel, with hardware constraints informing workload specifications. Both streams converge at integration. Hardware acceleration and optimization are deferred to a subsequent research phase informed by the baseline characterization.
+### Execution strategy
+
+- Software and hardware learning may progress in parallel. Final workload specifications must account for the selected SoC's capabilities.
+- Follow an incremental implementation and analysis cycle: MHA (P2 → A1), then GQA and MQA (P3 → A2 → A3), followed by comparative analysis (A4). H3 must be completed before simulated workload characterization.
+- Use the same SoC, precision, inference mode, query-head count, head dimension, context lengths, and comparable implementation strategy across mechanisms. Vary KV-head count as the primary experimental variable.
+- Start with a small validation configuration and scale toward representative MobileLLM dimensions as hardware resources permit. Prioritize single-token decoding with KV caching; extend to prefill only if time permits.
+- Use a common hardware roofline for a fixed precision and memory level, with workload-specific arithmetic intensities and achieved performance. Document the traffic boundary and assumptions consistently.
+
+### Initial four-week target
+
+| Week | Target |
+| --- | --- |
+| 1 | Complete S1–S2 and H1; begin foundational C exercises (P1). |
+| 2 | Complete H2–H3 and S3; finish shared computational routines (P1). |
+| 3 | Complete MHA implementation and numerical validation (P2); begin GVSoC integration. |
+| 4 | Complete baseline MHA simulation, roofline analysis, and documentation (A1). |
+
+The initial four-week target is MHA characterization, not completion of the entire comparative study. GQA, MQA, and cross-mechanism analysis follow once the baseline methodology is established. Hardware acceleration and optimization remain outside the baseline scope.
 
 ## Documents and Links
 
