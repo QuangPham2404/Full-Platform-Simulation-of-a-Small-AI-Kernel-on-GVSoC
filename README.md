@@ -32,43 +32,34 @@ References:
 - [3] Zhang et al., "1024 RV-Cores Shared-L1 Cluster," arXiv:2408.08882, 2024.
 - [4] Kim et al., "OpenVLA," CoRL 2024, arXiv:2406.09246.
 
-## Planning
+## Project tracks and execution strategy
 
-| Section | Milestone | Objective / completion criterion |
+| Track | Role | Current priority |
 | --- | --- | --- |
-| Software | S1 — Understand attention fundamentals | Understand linear projections, scaled dot-product attention, causal masking, softmax, and tensor dimensions. Implement small numerical exercises to verify understanding. |
-| Software | S2 — Understand MHA, GQA, and MQA | Derive their head mappings, projection parameter counts, operation counts, and KV-cache requirements. Understand prefill and decoding. |
-| Software | S3 — Define target workloads | Specify the attention-module boundary, inference mode, tensor dimensions, precision, and controlled experimental variables using MobileLLM as a reference and accounting for SoC constraints. |
-| Porting | P1 — Implement shared attention routines | Develop and verify foundational C routines for linear projections, matrix operations, masking, and softmax. |
-| Porting | P2 — Implement and validate MHA | Assemble the baseline attention module with configurable query and KV head counts; verify outputs against an independent numerical reference. |
-| Porting | P3 — Extend and validate GQA and MQA | Reuse the shared implementation with grouped and single KV-head configurations; independently verify numerical correctness for each mechanism. |
-| Hardware | H1 — Understand PULP architecture | Study RISC-V cores, compute clusters, memory hierarchy, interconnect, and DMA in available gvsoc-pulp designs. |
-| Hardware | H2 — Select and configure baseline SoC | Choose an existing SoC, document its compute resources, frequencies, memory capacities, and bandwidth limits, and establish the software toolchain. |
-| Hardware | H3 — Validate simulation and profiling | Run a representative C test workload and verify execution, cycle measurement, and available memory-traffic statistics; establish compute and bandwidth ceilings for roofline analysis. |
-| Analysis | A1 — Characterize MHA | Port the validated MHA workload to the baseline SoC, collect execution and memory statistics, calculate arithmetic intensity, and compare achieved performance against the roofline bound. |
-| Analysis | A2 — Characterize GQA | Run the validated GQA workload on the same SoC under controlled conditions, collect equivalent statistics, and compare against its analytical performance bound. |
-| Analysis | A3 — Characterize MQA | Repeat the simulation and roofline analysis for MQA using the same experimental methodology. |
-| Analysis | A4 — Conduct comparative analysis | Compare all three mechanisms in terms of latency, throughput, operation counts, memory footprint, traffic, arithmetic intensity, and roofline efficiency; explain differences and document architectural bottlenecks. |
+| **Track A — GVSoC Simulation Agentic Workflow (GSAW)** | Agentic infrastructure for GVSoC development, implementation and verification. | Supporting track; improve based on issues encountered during Track B. |
+| **Track B — Attention workload simulation and analysis** | Mathematical understanding, workload design, C porting, SoC simulation and performance characterization of MHA, GQA and MQA. | Primary research focus. |
 
-### Execution strategy
+The researcher leads technical learning, architectural and experimental design, verification criteria and scientific interpretation. GSAW handles implementation, debugging, test execution and data collection within approved design boundaries.
 
-- Software and hardware learning may progress in parallel. Final workload specifications must account for the selected SoC's capabilities.
-- Follow an incremental implementation and analysis cycle: MHA (P2 → A1), then GQA and MQA (P3 → A2 → A3), followed by comparative analysis (A4). H3 must be completed before simulated workload characterization.
-- Use the same SoC, precision, inference mode, query-head count, head dimension, context lengths, and comparable implementation strategy across mechanisms. Vary KV-head count as the primary experimental variable.
-- Start with a small validation configuration and scale toward representative MobileLLM dimensions as hardware resources permit. Prioritize single-token decoding with KV caching; extend to prefill only if time permits.
-- Use a common hardware roofline for a fixed precision and memory level, with workload-specific arithmetic intensities and achieved performance. Document the traffic boundary and assumptions consistently.
+## Research roadmap
 
-### Initial four-week target
-
-| Week | Target |
+| Phase | Objective |
 | --- | --- |
-| 1 | Complete S1–S2 and H1; begin foundational C exercises (P1). |
-| 2 | Complete H2–H3 and S3; finish shared computational routines (P1). |
-| 3 | Complete MHA implementation and numerical validation (P2); begin GVSoC integration. |
-| 4 | Complete baseline MHA simulation, roofline analysis, and documentation (A1). |
+| **I — MHA baseline (14 December 2026 – 11 January 2027)** | Complete the end-to-end MHA research cycle on an existing PULP SoC, including numerical validation, profiling and roofline analysis. |
+| **II — GQA and MQA** | Extend the validated software and simulation baseline to the other attention mechanisms under controlled experimental conditions. |
+| **III — Comparative analysis** | Compare the three mechanisms and explain the hardware performance implications of KV-head sharing. |
 
-The initial four-week target is MHA characterization, not completion of the entire comparative study. GQA, MQA, and cross-mechanism analysis follow once the baseline methodology is established. Hardware acceleration and optimization remain outside the baseline scope.
+The initial baseline prioritizes single-token decoding with KV caching, a fixed supported precision and a transparent implementation on an existing SoC. Prefill, custom hardware acceleration and extensive optimization are deferred.
+
+**Current milestone:** Phase I — complete MHA characterization by 11 January 2027.
+
+See [PLAN.md](PLAN.md) for the detailed weekly roadmap, learning objectives, milestone tracker, experimental controls and GSAW delegation strategy.
 
 ## Documents and Links
+
+- [Project plan and milestone tracker](PLAN.md)
+- [GVSoC Simulation Agentic Workflow (GSAW)](GVSoC-Simulation-Agentic-Workflow/)
+- [GVSoC installation notes](How-To-Install-GVSoC/)
+- [GVSoC usage notes](How-To-Use-GVSoC/)
 
 Project master doc: https://docs.google.com/document/d/1LZnBdEvRDB4BJf7hiUtCkrMXXYdT8scSYpM83jVa9sc/edit?tab=t.0
