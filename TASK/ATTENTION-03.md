@@ -33,7 +33,7 @@ If any required check fails or cannot be executed, mark the task blocked or inco
 
 **Status:** Complete  
 **Last updated:** 29 December 2026  
-**Project-lead acceptance:** Pending
+**Project-lead acceptance:** Accepted (29 December 2026)
 
 ### Implementation
 
@@ -88,3 +88,17 @@ The largest element-wise error in any comparison was 15.6% of its allowed tolera
 - Synthetic weights test numerical correctness only, not language-model quality. No performance claims are made.
 - The workload still depends on CBLAS; a target library or portable fallback is needed for the hardware stage.
 - Next action: project-lead review. GVSoC work has not been started.
+
+### Project-lead review and closure (29 December 2026)
+
+Accepted by the project lead on 29 Dec 2026 following the implementation review and independent numerical verification.
+
+Independent reviewer check: C compiled and ran all six configurations with OpenBLAS 0.3.24; an FP64 NumPy full-sequence causal attention oracle passed all 36 Y, 36 K and 36 V comparisons using the unchanged `rtol=1e-4`, `atol=1e-5`. Local NumPy 2.3.5 produced a different deterministic fixture from the agent's original NumPy version (SHA-256 `a1a066235c229d5259bae3ddf07355c9b37a0b2e9bda6cd97a2a9806b622903c`).
+
+| Tensor | Worst max abs error | Worst relative L2 | Worst fraction of allowed error |
+| --- | ---: | ---: | ---: |
+| Y | 1.744e-6 | 1.591e-7 | 11.84% |
+| K | 3.021e-6 | 3.025e-7 | 13.02% |
+| V | 3.436e-6 | 2.999e-7 | 11.75% |
+
+The original agent PyTorch validation reported 108/108 passes and nine detected fault injections. PyTorch, fault-injection and sanitizer suites were reviewed from the reports rather than rerun locally. No blocking issues identified; all three native software tasks accepted. No hardware performance or GVSoC correctness claim is made.

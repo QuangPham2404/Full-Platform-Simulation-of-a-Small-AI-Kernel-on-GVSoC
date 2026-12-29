@@ -32,7 +32,7 @@ Full cross-implementation numerical acceptance is deferred to ATTENTION-03; do n
 
 **Status:** Complete  
 **Last updated:** 29 December 2026  
-**Project-lead acceptance:** Pending
+**Project-lead acceptance:** Accepted (29 December 2026)
 
 ### Implementation
 
@@ -65,3 +65,9 @@ Environment: Ubuntu 24.04 (WSL2), GCC 13.3.0, OpenBLAS 0.3.26 (Ubuntu package, p
 - These checks do not establish numerical correctness; comparison against PyTorch belongs to ATTENTION-03.
 - `setup_env.sh` targets Ubuntu 24.04 x86-64. Other systems need their own CBLAS through `BLAS_CFLAGS`/`BLAS_LIBS`.
 - Next: ATTENTION-02, using the data contract in `README.md`.
+
+### Project-lead review and closure (29 December 2026)
+
+Accepted by the project lead on 29 Dec 2026 following the implementation review and independent numerical verification.
+
+The reviewer inspected the C implementation against D1–D8, independently compiled it with OpenBLAS 0.3.24 and executed the full six-configuration sweep successfully. See ATTENTION-03 for independent numerical results. Native C port accepted; hardware integration is not included.

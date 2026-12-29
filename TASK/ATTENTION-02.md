@@ -33,7 +33,7 @@ Full numerical comparison against C is ATTENTION-03's acceptance gate. Complete 
 
 **Status:** Complete  
 **Last updated:** 29 December 2026  
-**Project-lead acceptance:** Pending
+**Project-lead acceptance:** Accepted (29 December 2026)
 
 ### Implementation
 
@@ -57,3 +57,9 @@ Environment: Python 3.12.3, PyTorch 2.16.0+cpu, NumPy 2.5.5; same temporary fixt
 
 - The reference is a numerical oracle only; its timing and memory use are not meaningful for hardware comparison.
 - Numerical comparison against C belongs to ATTENTION-03, which is next.
+
+### Project-lead review and closure (29 December 2026)
+
+Accepted by the project lead on 29 Dec 2026 following the implementation review and independent numerical verification.
+
+The reviewer inspected the independent PyTorch full-sequence reference and its data contract; the reported PyTorch run passed. The reviewer did not rerun PyTorch locally (not installed), but independently verified C against an FP64 NumPy reference; see ATTENTION-03. Reference accepted.
