@@ -1,0 +1,6 @@
+# Generated artifacts and local toolchain; regenerate with the commands in README.md
+/attention
+/test_data/
+/.deps/
+/.venv/
+__pycache__/

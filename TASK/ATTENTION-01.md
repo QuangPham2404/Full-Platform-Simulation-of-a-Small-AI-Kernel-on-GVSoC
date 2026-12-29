@@ -30,12 +30,38 @@ Full cross-implementation numerical acceptance is deferred to ATTENTION-03; do n
 
 ## 2. Progress Report
 
-<!-- Agent: replace this comment with the report when work begins. Keep Section 1 unchanged. Record:
-- Status: Not started / In progress / Blocked / Complete
-- Last updated:
-- Implementation summary and files changed (paths)
-- Verification: commands/tests, actual outcomes, evidence and acceptance criteria covered; identify failures or checks not run
-- Remaining work, limitations and blockers
-- Handover: next action and any relevant environment/setup notes
-- Project-lead acceptance: Pending / Accepted (only record Accepted after explicit confirmation)
-Update this section during handover and at task completion. Update ../PROGRESS.md as well. -->
+**Status:** Complete  
+**Last updated:** 29 December 2026  
+**Project-lead acceptance:** Pending
+
+### Implementation
+
+All files are in `attention_implementation/`:
+
+- `attention.c`: one `attention_forward()` for MQA/GQA/MHA and for prefill/decode; configuration block at the top; CBLAS calls confined to three wrappers (SGEMM for multi-token calls, SGEMV for a single token, SSCAL for scaling).
+- `Makefile`, `setup_env.sh`, `requirements.txt`, `.gitignore`: build and project-local, root-free dependencies.
+- `README.md`: build, usage and shared data contract.
+
+Implementation choices within the approved scope:
+
+- Unused cache capacity is filled with NaN at allocation, so an accidental read of an invalid position fails in `softmax()` rather than passing unnoticed.
+- The causal mask uses absolute positions; from an empty cache this is exactly `j > i`.
+- Scratch buffers, data loading and saving are outside `attention_forward()`.
+
+### Verification
+
+Environment: Ubuntu 24.04 (WSL2), GCC 13.3.0, OpenBLAS 0.3.26 (Ubuntu package, pthread build). Input was a temporary deterministic NumPy fixture kept outside the repository.
+
+| Criterion | Evidence | Result |
+| --- | --- | --- |
+| 1 | Reviewed against plan Sections 1–4: derived dimensions, `g = h / group_size` sharing without K/V replication, one cache pair per configuration, full dense scores, operation order and residual. | Met |
+| 2 | `make` completed with no warnings (`-Wall -Wextra -Wpedantic`). `./attention <data>` exited 0 for all 6 configurations × 6 phases. All 36 phases had the expected shapes and metadata, finite values, cache length 128→133, and earlier cache entries unchanged. An AddressSanitizer/UBSan build also ran the full sweep with exit 0. | Met |
+| 3 | Data contract and invocation documented in `README.md`. An invalid KV-head count, a mismatched configuration and a truncated weight file each produced an error and exit 1. | Met |
+
+`setup_env.sh` followed by `make` was also run successfully in an empty directory.
+
+### Limitations and handover
+
+- These checks do not establish numerical correctness; comparison against PyTorch belongs to ATTENTION-03.
+- `setup_env.sh` targets Ubuntu 24.04 x86-64. Other systems need their own CBLAS through `BLAS_CFLAGS`/`BLAS_LIBS`.
+- Next: ATTENTION-02, using the data contract in `README.md`.

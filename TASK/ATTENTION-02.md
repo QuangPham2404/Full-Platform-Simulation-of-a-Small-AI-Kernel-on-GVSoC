@@ -31,12 +31,29 @@ Full numerical comparison against C is ATTENTION-03's acceptance gate. Complete 
 
 ## 2. Progress Report
 
-<!-- Agent: replace this comment with the report when work begins. Keep Section 1 unchanged. Record:
-- Status: Not started / In progress / Blocked / Complete
-- Last updated:
-- Implementation summary and files changed (paths)
-- Verification: commands/tests, actual outcomes, evidence and acceptance criteria covered; identify failures or checks not run
-- Remaining work, limitations and blockers
-- Handover: next action and any relevant environment/setup notes
-- Project-lead acceptance: Pending / Accepted (only record Accepted after explicit confirmation)
-Update this section during handover and at task completion. Update ../PROGRESS.md as well. -->
+**Status:** Complete  
+**Last updated:** 29 December 2026  
+**Project-lead acceptance:** Pending
+
+### Implementation
+
+- `attention_implementation/attention_ref.py`: projections with `F.linear(x, W.T)`, attention with `scaled_dot_product_attention` (`is_causal=True`, `dropout_p=0`, explicit scale), then output projection and residual.
+- Each phase concatenates the original input embeddings seen so far and recomputes the full causal sublayer. Only the rows introduced in that phase are saved as Y, plus fresh, unexpanded K/V for the whole prefix. There is no KV cache and no use of C outputs.
+- `attention_implementation/README.md`: reference usage.
+
+**Backend choice:** CPU, with native `enable_gqa=True` whenever K/V heads are shared. The `repeat_interleave` fallback allowed by the design was not needed.
+
+### Verification
+
+Environment: Python 3.12.3, PyTorch 2.16.0+cpu, NumPy 2.5.5; same temporary fixture as ATTENTION-01.
+
+| Criterion | Evidence | Result |
+| --- | --- | --- |
+| 1 | Reviewed against plan Section 5. On random tensors for 1, 2, 4, 8 and 16 KV heads, `enable_gqa=True` gave exactly the same result as `repeat_interleave` plus standard SDPA. | Met |
+| 2 | `.venv/bin/python attention_ref.py <data>` exited 0 for the full sweep; the single-configuration mode also ran. A mismatched configuration gave an error and exit 1. | Met |
+| 3 | The artifact checker used for the C outputs passed on all 36 phases: metadata, shapes, finite values and valid K/V length 128→133. | Met |
+
+### Limitations and handover
+
+- The reference is a numerical oracle only; its timing and memory use are not meaningful for hardware comparison.
+- Numerical comparison against C belongs to ATTENTION-03, which is next.

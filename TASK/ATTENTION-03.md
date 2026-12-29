@@ -31,12 +31,60 @@ If any required check fails or cannot be executed, mark the task blocked or inco
 
 ## 2. Progress Report
 
-<!-- Agent: replace this comment with the report when work begins. Keep Section 1 unchanged. Record:
-- Status: Not started / In progress / Blocked / Complete
-- Last updated:
-- Implementation summary and files changed (paths)
-- Verification: commands/tests, actual outcomes, evidence and acceptance criteria covered; identify failures or checks not run
-- Remaining work, limitations and blockers
-- Handover: next action and any relevant environment/setup notes
-- Project-lead acceptance: Pending / Accepted (only record Accepted after explicit confirmation)
-Update this section during handover and at task completion. Update ../PROGRESS.md as well. -->
+**Status:** Complete  
+**Last updated:** 29 December 2026  
+**Project-lead acceptance:** Pending
+
+### Implementation
+
+- `attention_implementation/test_attention.py`: generates data, rebuilds and runs both programs, checks metadata, shapes and finite values, compares all tensors and writes the results.
+- `attention_implementation/README.md`: verification command, data generation and results.
+- No defects were found in `attention.c` or `attention_ref.py`; the locked design and tolerances are unchanged.
+
+### Verification
+
+Command, from `attention_implementation/`: `.venv/bin/python test_attention.py` → **exit 0, PASS** (about 7 s).
+
+Environment: Ubuntu 24.04 (WSL2), GCC 13.3.0 `-O2`, OpenBLAS 0.3.26, Python 3.12.3, PyTorch 2.16.0+cpu, NumPy 2.5.5. Seed 42; data SHA-256 `647371741af40232f557b423d11b0bb79716e172fd8678c1aed16eb0c83f397e`. Tolerances `rtol=1e-4`, `atol=1e-5`.
+
+**Outputs 36/36 and K/V caches 72/72 passed.** Worst value over the six phases:
+
+| KV heads | Y max abs error | Y rel. L2 | K max abs error | K rel. L2 | V max abs error | V rel. L2 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1.907e-06 | 1.886e-07 | 1.788e-06 | 3.569e-07 | 1.669e-06 | 3.553e-07 |
+| 2 | 1.907e-06 | 1.931e-07 | 2.146e-06 | 3.574e-07 | 1.907e-06 | 3.492e-07 |
+| 4 | 2.027e-06 | 1.932e-07 | 1.729e-06 | 3.502e-07 | 2.146e-06 | 3.512e-07 |
+| 8 | 2.146e-06 | 1.974e-07 | 1.907e-06 | 3.495e-07 | 2.623e-06 | 3.502e-07 |
+| 16 | 2.146e-06 | 1.954e-07 | 2.265e-06 | 3.505e-07 | 2.623e-06 | 3.501e-07 |
+| 32 | 1.907e-06 | 1.952e-07 | 2.146e-06 | 3.515e-07 | 2.861e-06 | 3.511e-07 |
+
+The largest element-wise error in any comparison was 15.6% of its allowed tolerance. The per-phase results are regenerated in `test_data/results/comparisons.csv`.
+
+**Can the driver fail?** Nine faults were injected into temporary copies of `attention.c`; each run exited 1:
+
+| Injected fault | Outputs passed | Caches passed |
+| --- | ---: | ---: |
+| No causal mask | 30/36 | 72/72 |
+| Wrong query-to-KV head mapping | 12/36 | 72/72 |
+| No scaling | 0/36 | 72/72 |
+| No residual | 0/36 | 72/72 |
+| Last V cache append written to the wrong position | 30/36 | 66/72 |
+| K snapshots missing | 36/36 | 36/72 |
+| Outputs carrying an old `run_id` | 0/36 | 0/72 |
+| Different decoding step count | Stopped at the C run | — |
+| Build error | Stopped at the build | — |
+
+**Reproducibility:** a second run produced an identical `comparisons.csv`. A run with single-threaded OpenBLAS also passed 36/36 and 72/72.
+
+| Criterion | Result |
+| --- | --- |
+| 1. Single command, clean run; missing or stale artifacts cannot pass | Met |
+| 2. All numerical and structural checks | Met |
+| 3. Reproducible, both programs independently executable | Met |
+
+### Limitations and handover
+
+- Verified on one x86-64 machine with one synthetic data set (seed 42). The exact errors may differ with another CPU or BLAS.
+- Synthetic weights test numerical correctness only, not language-model quality. No performance claims are made.
+- The workload still depends on CBLAS; a target library or portable fallback is needed for the hardware stage.
+- Next action: project-lead review. GVSoC work has not been started.
