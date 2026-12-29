@@ -40,7 +40,7 @@ Use this table as the main progress tracker. Complete tasks in dependency order,
 
 **14–20 December 2026**
 
-**Objective:** Understand attention from a mathematical and computer architecture perspective, then define a concrete workload that GSAW can implement and verify.
+**Objective:** Understand attention from a mathematical and computer architecture perspective, then define a concrete workload that the native software implementation agent can implement and verify through the TASK workflow.
 
 ### Stage 1 — Targeted learning
 
@@ -50,7 +50,7 @@ The intuitive neural-network, Transformer and attention foundations from 3Blue1B
 | --- | --- | --- | --- | --- | --- |
 | W1.1 | LLM and attention intuition | Completed 3Blue1Brown neural network, Transformer and attention material. | Intuitive understanding of embeddings, linear layers and self-attention. | Researcher | ☑ |
 | W1.2 | MHA mathematics | Derive Q, K and V projections, head splitting, scaled dot-product attention, masking, softmax, weighted sum, head concatenation and output projection. Work through a small numerical example. | Explain the complete MHA computation and tensor shapes without relying on code. | Researcher | ☑ |
-| W1.3 | GQA and MQA | Study KV-head sharing, query-to-KV head mapping, projection dimensions and parameter counts. Understand how these differ from MHA. | Understand all three mechanisms sufficiently to design a shared implementation; no GQA/MQA porting yet. | Researcher | ☑ |
+| W1.3 | GQA and MQA | Study KV-head sharing, query-to-KV head mapping, projection dimensions and parameter counts. Understand how these differ from MHA. | Understand all three mechanisms sufficiently to design a shared implementation. | Researcher | ☑ |
 | W1.4 | Inference and KV cache | Understand causal prefill versus single-token decoding, cache creation, append, reads and reuse; distinguish current-token projections from cached K/V. | Explain the decoding data path and why KV sharing matters. | Researcher | ☑ |
 | W1.5 | Computational characteristics | Derive operation counts, GEMM versus GEMV, tensor footprints, intermediate storage, data dependencies and parallelism; distinguish theoretical bytes from actual traffic. | A mathematical/computational breakdown of the MHA module. | Researcher | ◐ |
 | W1.6 | Reference workload | Inspect MobileLLM paper, model configuration and attention implementation. Identify representative dimensions, architectural choices and any operations (e.g. RoPE) relevant to the workload boundary. | Justified reference dimensions and awareness of differences from the isolated baseline. | Researcher | ◐ |
@@ -63,22 +63,22 @@ For each operation, answer five questions: **Mathematics** — what equation? **
 
 | ID | Task | What to decide / do | Expected outcome | Owner | Status |
 | --- | --- | --- | --- | --- | --- |
-| W1.7 | Define workload boundary | Prioritize batch-1, single-token decoding with a populated KV cache; decide inclusion of Q/K/V and output projections, cache update, masking and positional operations. Explicitly record exclusions (e.g. normalization, residual, MLP). | Preliminary attention-module contract and computational graph. | Researcher | ☑ |
-| W1.8 | Define parameterization | Specify query-head count, KV-head count, head dimension, model dimension, context length, precision candidates, tensor layouts and interfaces. Set small validation dimensions and candidate representative dimensions. | Shared design supporting MHA now and GQA/MQA later; MHA uses equal query and KV head counts. | Researcher | ☑ |
-| W1.9 | Define correctness | Agree deterministic test inputs, independent reference outputs, numerical tolerances, shape/head-mapping checks and cache-update checks. | Explicit verification criteria before accepting generated code. | Researcher + GSAW | ☑ |
-| W1.10 | Prepare reference and C routines | Delegate independent host reference and foundational C routines for projections, score computation, stable softmax and weighted sum; test each component. | Reproducible small reference cases and tested initial routines. | GSAW | ☑ |
+| W1.7 | Define workload boundary | Specify batch-1 prefill and incremental decoding, Q/K/V and output projections, cache update, masking, residual addition and exclusions (positional encoding, normalization, MLP). | Locked attention-module contract and computational graph. | Researcher | ☑ |
+| W1.8 | Define parameterization | Specify query-head count, KV-head count, head dimension, model dimension, context length, precision candidates, tensor layouts and interfaces. Set small validation dimensions and candidate representative dimensions. | Shared design covering MHA, GQA and MQA through one KV-head parameter. | Researcher | ☑ |
+| W1.9 | Define correctness | Agree deterministic test inputs, independent reference outputs, numerical tolerances, shape/head-mapping checks and cache-update checks. | Explicit verification criteria before accepting generated code. | Researcher + implementation agent | ☑ |
+| W1.10 | Prepare reference and C routines | Delegate independent host reference and foundational C routines for projections, score computation, stable softmax and weighted sum; test each component. | Reproducible reference cases and tested routines. | Implementation agent | ☑ |
 | W1.11 | Review design and progress | Review loop structure, data layout, reuse and numerical choices. Identify hardware-dependent decisions and prepare next tasks through the existing GSAW workflow. | **M1 — Workload specification and initial porting progress.** | Researcher | ◐ |
 
 **Current porting design (29 Dec 2026):**
 
 - Implement one native C attention block first, then construct the equivalent independent PyTorch reference. MHA, GQA and MQA are configurations of the same implementation, not separate code paths or separately maintained kernels.
 - Define fixed workload parameters as C constants; `n_KV_head` is the only swept architectural parameter. Derive the KV projection width and group size from it. Use `kv_head = query_head / (n_Q_head / n_KV_head)` and share K/V directly; do not materialize repeated K/V heads in the C implementation.
-- Include Q/K/V projections, head layout, scaled dot-product attention with causal masking, numerically stable softmax, weighted value aggregation, output projection and persistent KV-cache append/retrieval. Positional operations (RoPE), exact layout/interface and exclusions from the block still need final confirmation.
+- Include Q/K/V projections, head layout, scaled dot-product attention with causal masking, numerically stable softmax, weighted value aggregation, output projection, residual addition and persistent KV-cache append/retrieval. Exclude positional encoding (including RoPE), normalization and MLP. The layout and interface are locked in the [implementation plan](attention_implementation/ATTENTION_IMPLEMENTATION_PLAN.md).
 - Use deterministic synthetic inputs and weights, identical between C and PyTorch for each configuration, with the same input embeddings and Q/O weights across configurations. Generate the 128-token prefill input and all five single-token decode inputs beforehand; no tokenizer, autoregressive token selection or full language model is needed.
-- Use PyTorch tensor operations for projections and cache management and `torch.nn.functional.scaled_dot_product_attention` as the core reference, with GQA enabled where supported (or explicit KV-head expansion in the reference only). Use causal masking in prefill and allow all valid cached tokens in single-token decoding; disable dropout.
-- Validate each configuration against its own PyTorch reference, not against another attention configuration. Compare the block output at prefill and decode0–decode4 (36 comparisons across six configurations), and check cache contents, shape/head mapping and append behavior. Small/edge cases and numerical tolerances remain to be finalized before implementation acceptance.
+- Use PyTorch built-in linear projections and `torch.nn.functional.scaled_dot_product_attention` as the core reference, with GQA enabled where supported (or explicit KV-head expansion in the reference only). Independently recompute the full causal sequence at each phase rather than maintaining a persistent PyTorch cache; disable dropout.
+- Validate each configuration against its own PyTorch reference, not against another attention configuration. Compare the block output at prefill and decode0–decode4 (36 comparisons across six configurations), and check cache contents, shape/head mapping and append behavior. The accepted run passed all output and cache comparisons at `rtol=1e-4`, `atol=1e-5`; further investigative cases are optional.
 
-**Week 1 deliverables:** Mathematical/computational notes; preliminary workload specification and computational graph; reference test cases; initial tested C routines. Keep final workload size and precision provisional until Week 2.
+**Week 1 deliverables:** Mathematical/computational notes; preliminary workload specification and computational graph; reference test cases; initial tested C routines. The native workload dimensions and precision are locked; their hardware feasibility and mapping remain to be evaluated in Week 2.
 
 ## 4. Week 2 — Hardware learning, SoC selection and C porting
 
@@ -100,8 +100,8 @@ For each operation, answer five questions: **Mathematics** — what equation? **
 
 | ID | Task | What to do | Expected outcome | Owner | Status |
 | --- | --- | --- | --- | --- | --- |
-| W2.6 | Complete native MHA port | Assemble shared routines into a configurable C MHA module; include KV-cache behavior and all agreed operations. | Complete native C implementation. | GSAW | ☑ |
-| W2.7 | Verify native implementation | Compare C outputs against the independent reference for small and representative feasible cases, including relevant edge cases. Review evidence and deviations. | Numerically validated MHA with reproducible tests. | GSAW + Researcher | ☑ |
+| W2.6 | Complete native attention port | Assemble shared routines into a configurable C attention module covering MHA, GQA and MQA; include KV-cache behavior and all agreed operations. | Complete native C implementation. | Implementation agent | ☑ |
+| W2.7 | Verify native implementation | Compare C outputs and valid caches against the independent reference across the locked KV-head sweep and all six phases. Review evidence and deviations. | Numerically validated MHA, GQA and MQA with reproducible tests. | Implementation agent + Researcher | ☑ |
 | W2.8 | Configure and smoke-test SoC | Reuse the selected PULP design; set up toolchain/build/run instructions; run a small arithmetic and memory-access test workload. | Working GVSoC execution and documented configuration. | GSAW | ☐ |
 | W2.9 | Investigate profiling early | Check cycle measurement, memory traffic counters/traces, timing model assumptions and availability of compute/bandwidth microbenchmarks. Identify a defensible measurement boundary and any limitations. | Evidence that the proposed metrics are obtainable, or a documented alternative. | GSAW + Researcher | ☐ |
 | W2.10 | Begin end-to-end integration | Cross-compile the small validated MHA case, integrate with the platform runtime and attempt the first run. Review blockers and prepare Week 3. | **M2 — Verified native MHA and working SoC; integration attempted.** | GSAW + Researcher | ☐ |
@@ -202,7 +202,7 @@ Measured traffic, trace-derived traffic and analytical traffic estimates must be
 | Attention | Decoder-only causal self-attention; scaling = `1/sqrt(64)` = 0.125 |
 | Correctness | Per-configuration PyTorch reference; no model-quality/accuracy evaluation |
 
-The native software sweep will be verified first; hardware memory capacity and mapping feasibility must still be checked for the representative dimensions. Context-length sweeps in the original roadmap are not part of the current controlled experiment (defer unless explicitly revisited). Hardware choice and instrumentation remain open.
+The native software sweep has been verified and accepted; hardware memory capacity and mapping feasibility must still be checked for the representative dimensions. Context-length sweeps in the original roadmap are not part of the current controlled experiment (defer unless explicitly revisited). Hardware choice and instrumentation remain open.
 
 For Phase II, keep the SoC, precision, inference mode, query-head count, head dimension, context lengths and comparable implementation/mapping strategy fixed. Vary KV-head count as the main experimental variable. Reuse the same profiling procedure, operation-count convention and hardware roofline. KV sharing reduces unique KV storage but actual memory traffic savings depend on the implementation's data reuse; do not assume them without evidence.
 
