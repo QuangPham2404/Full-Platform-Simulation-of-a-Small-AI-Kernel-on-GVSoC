@@ -9,7 +9,7 @@
 ### References
 
 - [Approved implementation plan](../attention_implementation/ATTENTION_IMPLEMENTATION_PLAN.md) — Sections 1–4, 6–8.
-- [Project roadmap](../PLAN.md).
+- [Project roadmap](../docs/PLAN.md).
 
 ### Implementation requirements
 

@@ -37,4 +37,4 @@ Reference applicable design acceptance criteria where relevant. Specify required
 - Remaining work, limitations and blockers
 - Handover: next action and any relevant environment/setup notes
 - Project-lead acceptance: Pending / Accepted (only record Accepted after explicit confirmation)
-Update this section during handover and at task completion. Update ../PLAN.md as well. -->
+Update this section during handover and at task completion. Update ../docs/PLAN.md as well. -->

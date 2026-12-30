@@ -53,11 +53,12 @@ The initial baseline prioritizes single-token decoding with KV caching, a fixed 
 
 **Current milestone:** Phase I — complete MHA characterization by 11 January 2027.
 
-See [PLAN.md](PLAN.md) for the detailed weekly roadmap, learning objectives, milestone tracker, experimental controls and GSAW delegation strategy.
+See [PLAN.md](docs/PLAN.md) for the detailed weekly roadmap, learning objectives, milestone tracker, experimental controls and GSAW delegation strategy.
 
 ## Documents and Links
 
-- [Project plan and milestone tracker](PLAN.md)
+- [Project plan and milestone tracker](docs/PLAN.md)
+- [SoC learning resources](docs/SOC_LEARNING_RESOURCES.md)
 - [GVSoC Simulation Agentic Workflow (GSAW)](GVSoC-Simulation-Agentic-Workflow/)
 - [GVSoC installation notes](How-To-Install-GVSoC/)
 - [GVSoC usage notes](How-To-Use-GVSoC/)
