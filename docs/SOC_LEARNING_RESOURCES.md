@@ -2,7 +2,22 @@
 
 **Scope:** Hardware learning and comparative case studies for W2.1–W2.5 in the [project plan](PLAN.md). Study two existing GVSoC platforms before choosing a baseline for the attention workload. Use published design explanations for architectural reasoning and the actual GVSoC source/configuration for simulated parameters. Do not assume that a simulator target exactly reproduces the corresponding fabricated chip.
 
-## 1. Mr. Wolf / PULP Open — primary case study
+## 1. PULP (2016) — foundational study
+
+### Overview
+
+Conti et al.'s 2016 paper, *PULP: A Ultra-Low Power Parallel Accelerator for Energy-Efficient and Flexible Embedded Vision*, introduces a scalable clustered many-core architecture designed to balance energy efficiency, performance and programmability. Its OpenRISC processing elements, private instruction caches, shared banked L1/TCDM scratchpad, L2 memory, interconnect and DMA provide the foundational architectural model for learning Mr. Wolf and Snitch. Its reference configuration and post-layout estimates are distinct from later fabricated chips and their GVSoC models.
+
+Use this paper as the primary backbone of W2.1, not as a modern FP32 simulation target. Follow the two-day [PULP Foundation Learning Plan](PULP_FOUNDATION_LEARNING_PLAN.md) for the step-by-step curriculum, selective reading, workload examples and readiness checks before beginning Mr. Wolf.
+
+### Key resources
+
+| Name | Link | Concise description |
+| --- | --- | --- |
+| **PULP: A Ultra-Low Power Parallel Accelerator for Energy-Efficient and Flexible Embedded Vision (Conti et al., Journal of Signal Processing Systems, 2016, 84:339–354)** | [Paper / DOI](https://doi.org/10.1007/s11265-015-1070-9) | Primary foundation: design philosophy (§1), SoC and cluster architecture (§3, Fig. 1), reference configuration and energy trade-offs (§4.1–4.2), tiling, parallel scaling and DMA overhead (§4.3, §4.4.3). |
+| PULP foundation learning plan | [PULP_FOUNDATION_LEARNING_PLAN.md](PULP_FOUNDATION_LEARNING_PLAN.md) | Two-day paper-led curriculum, selected readings, attention-oriented examples and readiness criteria for W2.1. |
+
+## 2. Mr. Wolf / PULP Open — primary case study
 
 ### Overview
 
@@ -28,7 +43,7 @@ OpenPULP is the open-source hardware release associated with this generation of 
 | CV32E40P (formerly RI5CY) user manual | [Reference manual](https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/) | Core architecture, pipeline, ISA, instruction timings and floating-point support; check the relevant core revision/configuration. |
 | GVSoC DRAMSys guide | [DRAMSys.md](https://github.com/gvsoc/gvsoc/blob/main/DRAMSys.md) | Build and configuration instructions for external DRAM co-simulation. |
 
-## 2. Snitch — comparative case study
+## 3. Snitch — comparative case study
 
 ### Overview
 
@@ -52,7 +67,7 @@ The comparative case study should emphasize how Snitch differs from PULP Open, i
 | Snitch v2 cluster | [snitch_v2_cluster.py](https://github.com/gvsoc/gvsoc-pulp/blob/master/pulp/snitch/snitch_cluster/snitch_v2_cluster.py) | Compute and DMA cores, TCDM banking, FPU configuration and cluster interconnect. |
 | Snitch hardware repository | [pulp-platform/snitch_cluster](https://github.com/pulp-platform/snitch_cluster) | Actual RTL, runtime and example applications. |
 
-## 3. Additional resources
+## 4. Additional resources
 
 | Name | Link | Concise description |
 | --- | --- | --- |
